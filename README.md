@@ -72,12 +72,13 @@ Modeli ONNX'e çevirip 8 bitlik (INT8) sayılara indirgemeyi denedim. İki yönt
 | **ONNX INT8 statik** | **%86,81** | **1,61 MB** | **2,9 ms** |
 
 - Statik INT8 modeli FP32'ye göre 3,6 kat küçük ve 1,5 kat hızlı, doğrulukta yaklaşık 3 puan kayıp var.
+- **Statik INT8 doğruluğu işlemciye göre değişiyor:** aynı dosya kendi bilgisayarımda (Ryzen 7 6800H) varsayılan ayarlarla %82,06 (311/379), ONNX Runtime'ın grafik optimizasyonları kapalıyken %86,81 (329/379) verdi. ONNX Runtime belgelerine göre VNNI desteği olmayan x86 işlemcilerde ara toplamlar taşabiliyor, ARM'da bu sorun yok. Raspberry Pi'de henüz ölçmedim. Kendi işlemcinizde denemek için `python optimizasyon/int8_islemci.py`.
 - Dinamik INT8 hem daha yavaş hem daha kötü çıktı. Bu yöntemde aktivasyonların ölçeği her çalıştırmada yeniden hesaplanıyor ve onnxruntime'ın evrişim katmanları için bu yolu yavaş. CNN'lerde statik yöntem daha uygun.
 - ONNX FP32 ile PyTorch arasındaki fark (1 görüntü) ön işlemedeki küçük farktan: ONNX denemesinde resmi kendim PIL ile küçültüyorum.
 - .pt dosyası ONNX FP32'den küçük çünkü Ultralytics ağırlıkları 16 bit kaydediyor.
-- Süreler bu bilgisayarın işlemcisinde (Intel Xeon 2.1 GHz), görüntü ön işleme hariç. Raspberry Pi'de daha uzun olacak, orada henüz ölçmedim.
+- Süreler Intel Xeon 2.1 GHz işlemcide ölçüldü, görüntü ön işleme hariç. Raspberry Pi'de daha uzun olacak, orada henüz ölçmedim.
 
-Statik INT8 model repoda: `optimizasyon/modeller/atik_int8_statik.onnx`. Tekrar üretmek için:
+Statik INT8 model repoda: `optimizasyon/modeller/atik_int8_statik.onnx`. Tekrar üretmek için (önce aşağıdaki gibi `veri/` klasörünün hazırlanması gerekiyor):
 
 ```
 python optimizasyon/onnx_karsilastir.py
@@ -124,6 +125,7 @@ python klasik_yontem.py
 - TrashNet fotoğrafları beyaz zeminde, iyi ışıkta ve tek nesneyle çekilmiş. Kutunun içindeki kamerada arka plan, ışık ve açı farklı olacağı için gerçek başarı daha düşük çıkabilir. Kendi kutumuzdan fotoğraf toplayıp modeli onlarla da eğitmek gerekiyor.
 - Model henüz kutunun Raspberry Pi'sinde denenmedi, süreleri orada ölçmek gerekiyor.
 - Çöp sınıfı için daha fazla örnek gerekiyor.
+- TrashNet'te aynı nesnenin birden fazla fotoğrafı var ve rastgele bölmede bunların bir kısmı hem eğitime hem teste düştü. Test sonucu bu yüzden olduğundan iyi görünüyor olabilir, etkisini ölçmedim.
 
 ## Lisans
 

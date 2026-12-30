@@ -73,7 +73,7 @@ def main():
     pt_dogruluk = dogru / len(dosyalar)
 
     fp32 = Path(model.export(format="onnx", imgsz=BOYUT, simplify=True, opset=17))
-    fp32 = fp32.rename(CIKTI / "atik_fp32.onnx")
+    fp32 = fp32.replace(CIKTI / "atik_fp32.onnx")
     giris_adi = ort.InferenceSession(str(fp32), providers=["CPUExecutionProvider"]).get_inputs()[0].name
 
     dinamik = CIKTI / "atik_int8_dinamik.onnx"

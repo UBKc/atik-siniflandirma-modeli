@@ -1,0 +1,13 @@
+{
+  "islemci": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "onnxruntime": "1.22.0",
+  "test_goruntusu": 379,
+  "varsayilan": {
+    "dogru": 311,
+    "dogruluk": 0.8206
+  },
+  "optimizasyon kapali": {
+    "dogru": 329,
+    "dogruluk": 0.8681
+  }
+}
